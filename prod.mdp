@@ -1,0 +1,56 @@
+; This is a new template mdp file for gromos 54A7 membrane simulations. Developed by Yumeng, Wenbai and Megan together at 7th Nov 2023. This is for production run 500 ns in an NPT ensemble. This mdp is using reaction-feild and shake.
+
+title               =  GlyRa2 in POPC CLR membrane
+constraints         =  h-bonds 
+integrator          =  md
+dt                  =  0.002      ; ps !
+nsteps              =  250000000   ; 500 ns        
+nstcomm             =  1000
+
+;trr file outputs
+nstxout             =  0 
+nstvout             =  0  
+nstfout             =  0   
+
+; xtc file outputs
+nstxout-compressed  =  5000                      
+
+
+
+; periodic boundary conditions
+pbc                 = xyz	
+
+
+; electrostatics choose from PME or Reaction field. Gromos is parameterised for use with reaction field.
+; values for reaction field electrostatics in gromos 54a7
+coulombtype     	= reaction-field
+rcoulomb	        = 1.4           
+rlist		        = 1.4
+rvdw 		        = 1.4
+epsilon-rf          = 61
+nstlist             =  4
+
+
+; temperature coupling is on the same number of groups that you set in the index file
+Tcoupl              =  v-rescale
+tau_t               =  0.1   0.1   
+tc-grps             =  Water_and_ions non_water_ions  
+ref_t               =   300     300
+
+
+
+; Pressure coupling is on the same number of group
+Pcoupl              =  Berendsen 
+tau_p               =  0.5  
+Pcoupltype          = semiisotropic
+compressibility     =  4.5e-5 4.5e-5
+ref_p               =  1.0 1.0 
+refcoord-scaling    =  all
+gen_vel             =  yes
+gen_temp            =  300.0
+gen_seed            =  -1
+
+; Type of constraint algorithm
+; settings for SHAKE
+constraint-algorithm     = shake
+shake-tol           = 0.0001

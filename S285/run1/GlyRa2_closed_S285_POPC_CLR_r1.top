@@ -1,0 +1,63 @@
+;
+;	File 'GlyRa2_capped_closed_WT_POPC_CLR.top' was generated
+;	By user: seanfraser (1012)
+;	On host: aibn-6nvnxm3
+;	At date: Mon Jan 15 16:05:42 2024
+;
+;	This is a standalone topology file
+;
+;	Created by:
+;	                     :-) GROMACS - gmx pdb2gmx, 2022 (-:
+;	
+;	Executable:   /usr/local/gromacs/bin/gmx
+;	Data prefix:  /usr/local/gromacs
+;	Working dir:  /home/seanfraser/Documents/GlyRa2
+;	Command line:
+;	  gmx pdb2gmx -f GlyRa2_capped_closed_WT.pdb -vsite hydrogens -heavyh -ter -ignh -o 01_GlyRa2_capped_closed_WT_pdb2gmx.pdb -p GlyRa2_capped_closed_WT_POPC_CLR.top
+;	Force field was read from current directory or a relative path - path added.
+;
+
+#define HEAVY_H
+
+; Include forcefield parameters
+#include "../../gromos54a7.ff/forcefield.itp"
+#include "../../gromos54a7.ff/popc.itp"
+#include "../../gromos54a7.ff/CLR.itp"
+
+; Include chain topologies
+#include "../../gromos54a7.ff/GlyRa2_capped_closed_WT_ChainA.itp"
+#include "../../gromos54a7.ff/GlyRa2_capped_closed_WT_ChainB.itp"
+#include "../../gromos54a7.ff/GlyRa2_capped_closed_WT_ChainC.itp"
+#include "../../gromos54a7.ff/GlyRa2_capped_closed_WT_ChainD.itp"
+#include "../../gromos54a7.ff/GlyRa2_capped_closed_WT_ChainE.itp"
+
+; Include water topology
+#include "../../gromos54a7.ff/spc.itp"
+
+#ifdef POSRES_WATER
+; Position restraint for each water oxygen
+[ position_restraints ]
+;  i funct       fcx        fcy        fcz
+   1    1       1000       1000       1000
+#endif
+
+; Include topology for ions
+#include "../../gromos54a7.ff/ions.itp"
+
+[ system ]
+; Name
+Protein in water
+
+[ molecules ]
+; Compound        #mols
+Protein             1
+Protein2            1
+Protein3            1
+Protein4            1
+Protein5            1
+
+POPC 672
+CLR 180
+SOL         104473
+NA               470
+CL               475
