@@ -2,7 +2,9 @@
 
 This repository contains the files required to repeat Molecular Dynamics simulations of the closed glycine receptor alpha2 (GlyR alpha2) homopentamer in an 80% POPC and 20% cholesterol lipid bilayer. These simulations were performed using the GROMOS 54a7 united atom ForceField with GROMACS v2023.
 
-Publication pending.
+The contents of this repository relate to the following publication:
+
+Fraser SD, Wiessler A, Choi WY, Schaefer N, Sutton P, Arpin S, Gueguen P, O'Mara MLO, Vandenberg RJ, Villman C, Harvey RJ. Expanded molecular pathomechanisms of GlyR α2 subunit variants in neurodevelopmental disorders and epilepticencephalopathy. *Sci Rep* **2026**, DOI: 10.1038/s41598-026-61911-x
 
 The S285 folder contains files for the Wild-type GlyR alpha2 homopentamer simulations in the closed state.
 
